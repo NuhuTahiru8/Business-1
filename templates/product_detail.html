@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="detail">
+    <section class="detail-media" aria-label="Product image">
+      <img src="{{ product.image }}" alt="{{ product.name }}" />
+    </section>
+
+    <section class="detail-body" aria-label="Product details">
+      <h1>{{ product.name }}</h1>
+      <div class="price">{{ product.price }}</div>
+
+      <div>
+        <h2 class="section-title">Description</h2>
+        <p class="muted">{{ product.description }}</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Specs</h2>
+        <p class="muted">{{ product.specs }}</p>
+      </div>
+
+      <div class="card-actions">
+        <a class="btn btn-whatsapp" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+          Contact on WhatsApp
+        </a>
+        <a class="btn" href="{{ url_for('products') }}">Back to Products</a>
+      </div>
+    </section>
+  </div>
+{% endblock %}

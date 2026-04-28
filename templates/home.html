@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Buy Original Phones &amp; Laptops in Ghana</h1>
+    <p>Browse available items, open details, then contact the seller instantly on WhatsApp with a pre-filled message.</p>
+    <a class="btn btn-primary" href="{{ url_for('products') }}">View Products</a>
+  </section>
+
+  <h2 class="section-title">Featured Products</h2>
+  <section class="grid" aria-label="Featured products">
+    {% for product in featured_products %}
+      <article class="card">
+        <div class="card-media">
+          <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">{{ product.name }}</h3>
+          <div class="price">{{ product.price }}</div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="{{ url_for('product_detail', product_id=product.id) }}">View Details</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

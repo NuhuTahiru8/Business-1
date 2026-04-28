@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "HP EliteBook 840 G6",
+    "price": "GHS 2,200",
+    "image": "https://placehold.co/900x600?text=HP+EliteBook+840+G6",
+    "description": "Strong business laptop for work and school.",
+    "specs": "8GB RAM, 256GB SSD, Intel Core i5"
+  },
+  {
+    "id": 2,
+    "name": "Dell Latitude 5400",
+    "price": "GHS 2,050",
+    "image": "https://placehold.co/900x600?text=Dell+Latitude+5400",
+    "description": "Reliable laptop with good battery life.",
+    "specs": "8GB RAM, 256GB SSD, Intel Core i5"
+  },
+  {
+    "id": 3,
+    "name": "MacBook Pro 13 (2019)",
+    "price": "GHS 6,200",
+    "image": "https://placehold.co/900x600?text=MacBook+Pro+13+2019",
+    "description": "Clean and fast MacBook for creators and students.",
+    "specs": "8GB RAM, 256GB SSD, Intel Core i5"
+  },
+  {
+    "id": 4,
+    "name": "Lenovo ThinkPad T480",
+    "price": "GHS 2,350",
+    "image": "https://placehold.co/900x600?text=ThinkPad+T480",
+    "description": "Durable ThinkPad with a great keyboard.",
+    "specs": "8GB RAM, 256GB SSD, Intel Core i5"
+  },
+  {
+    "id": 5,
+    "name": "iPhone 11 (64GB)",
+    "price": "GHS 3,800",
+    "image": "https://placehold.co/900x600?text=iPhone+11+64GB",
+    "description": "Original iPhone with smooth performance and great camera.",
+    "specs": "64GB Storage, Face ID, Dual Camera"
+  },
+  {
+    "id": 6,
+    "name": "Samsung Galaxy S21",
+    "price": "GHS 4,500",
+    "image": "https://placehold.co/900x600?text=Galaxy+S21",
+    "description": "Premium Samsung phone with sharp display.",
+    "specs": "128GB Storage, 8GB RAM, 5G"
+  },
+  {
+    "id": 7,
+    "name": "Tecno Camon 20",
+    "price": "GHS 1,650",
+    "image": "https://placehold.co/900x600?text=Tecno+Camon+20",
+    "description": "Affordable phone with a clean design and good camera.",
+    "specs": "256GB Storage, 8GB RAM, 5000mAh"
+  },
+  {
+    "id": 8,
+    "name": "Infinix Hot 40i",
+    "price": "GHS 1,250",
+    "image": "https://placehold.co/900x600?text=Infinix+Hot+40i",
+    "description": "Budget-friendly smartphone for daily use.",
+    "specs": "128GB Storage, 8GB RAM, 5000mAh"
+  }
+]

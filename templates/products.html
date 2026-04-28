@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Products</h1>
+  <p class="muted">Phones and laptops available right now. Click any item to see full details and WhatsApp the seller.</p>
+
+  <section class="grid" aria-label="All products">
+    {% for product in products %}
+      <article class="card">
+        <div class="card-media">
+          <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">{{ product.name }}</h2>
+          <div class="price">{{ product.price }}</div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="{{ url_for('product_detail', product_id=product.id) }}">View Details</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

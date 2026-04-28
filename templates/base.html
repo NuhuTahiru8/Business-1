@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ page_title or "Product Catalog" }}</title>
+    <meta name="description" content="{{ meta_description or 'Phones and laptops for sale.' }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="{{ url_for('home') }}">
+          <span class="brand-title">Big Ramy Electronics</span>
+          <span class="brand-subtitle">Located in Kumasi Bante</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="{{ url_for('home') }}">Home</a>
+          <a href="{{ url_for('products') }}">Products</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>Big Ramy Electronics · Located in Kumasi Bante · Contact seller on WhatsApp.</small>
+      </div>
+    </footer>
+  </body>
+</html>
