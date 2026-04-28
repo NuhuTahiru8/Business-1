@@ -2,9 +2,14 @@
 
 {% block content %}
   <section class="hero">
-    <h1>Buy Original Phones &amp; Laptops in Ghana</h1>
-    <p>Browse available items, open details, then contact the seller instantly on WhatsApp with a pre-filled message.</p>
-    <a class="btn btn-primary" href="{{ url_for('products') }}">View Products</a>
+    <h1>Buy Original iPhones &amp; Laptops from Big Ramy</h1>
+    <p>Kumasi Bantama. Browse items, open details, then contact the seller instantly on WhatsApp with a pre-filled message.</p>
+    <div class="card-actions">
+      <a class="btn btn-primary" href="{{ url_for('products') }}">View Products</a>
+      <a class="btn btn-whatsapp" href="{{ hero_whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+        WhatsApp
+      </a>
+    </div>
   </section>
 
   <h2 class="section-title">Featured Products</h2>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    {% if mode == "edit" %}
+      <h1>Edit Product</h1>
+    {% else %}
+      <h1>Add Product</h1>
+    {% endif %}
+    <p class="muted">Fill the details and save. The product will appear on your store immediately.</p>
+
+    {% if mode == "edit" %}
+      <form method="post" action="{{ url_for('admin_edit_product_post', product_id=product.id) }}" class="admin-form">
+    {% else %}
+      <form method="post" action="{{ url_for('admin_new_product_post') }}" class="admin-form">
+    {% endif %}
+      <label class="admin-label">
+        <span>Name</span>
+        <input class="admin-input" name="name" type="text" value="{{ product.name }}" required />
+      </label>
+      <label class="admin-label">
+        <span>Price (GHS)</span>
+        <input class="admin-input" name="price" type="text" value="{{ product.price }}" required />
+      </label>
+      <label class="admin-label">
+        <span>Image URL</span>
+        <input class="admin-input" name="image" type="text" value="{{ product.image }}" required />
+      </label>
+      <label class="admin-label">
+        <span>Description</span>
+        <textarea class="admin-textarea" name="description" rows="3" required>{{ product.description }}</textarea>
+      </label>
+      <label class="admin-label">
+        <span>Specs</span>
+        <textarea class="admin-textarea" name="specs" rows="2" required>{{ product.specs }}</textarea>
+      </label>
+      <div class="card-actions">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn" href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

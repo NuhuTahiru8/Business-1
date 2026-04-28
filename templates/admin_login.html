@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Admin Login</h1>
+    {% if error %}
+      <p class="muted">{{ error }}</p>
+    {% else %}
+      <p class="muted">Login to manage products.</p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('admin_login_post') }}" class="admin-form">
+      <label class="admin-label">
+        <span>Username</span>
+        <input class="admin-input" name="username" type="text" autocomplete="username" required />
+      </label>
+      <label class="admin-label">
+        <span>Password</span>
+        <input class="admin-input" name="password" type="password" autocomplete="current-password" required />
+      </label>
+      <button class="btn btn-primary" type="submit">Login</button>
+    </form>
+  </section>
+{% endblock %}

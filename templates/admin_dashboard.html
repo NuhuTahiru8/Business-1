@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Dashboard</h1>
+    <p class="muted">Post new items and update existing ones.</p>
+    <div class="card-actions">
+      <a class="btn btn-primary" href="{{ url_for('admin_new_product') }}">Add New Product</a>
+      <a class="btn" href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">Your Products</h2>
+  <section class="grid" aria-label="Admin product list">
+    {% for product in products %}
+      <article class="card">
+        <div class="card-media">
+          <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">{{ product.name }}</h3>
+          <div class="price">{{ product.price }}</div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="{{ url_for('admin_edit_product', product_id=product.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('admin_delete_product', product_id=product.id) }}">
+              <button class="btn" type="submit">Delete</button>
+            </form>
+            <a class="btn btn-whatsapp" href="{{ url_for('product_detail', product_id=product.id) }}">View</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}
