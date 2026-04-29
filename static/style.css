@@ -105,45 +105,6 @@ main {
   box-shadow: var(--shadow);
 }
 
-.admin-form {
-  display: grid;
-  gap: 12px;
-  margin-top: 14px;
-  max-width: 560px;
-}
-
-.admin-label {
-  display: grid;
-  gap: 6px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.admin-input,
-.admin-textarea {
-  width: 100%;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text);
-  padding: 12px 12px;
-  font-size: 15px;
-  outline: none;
-}
-
-.admin-textarea {
-  resize: vertical;
-}
-
-.admin-input:focus,
-.admin-textarea:focus {
-  border-color: rgba(79, 140, 255, 0.55);
-}
-
-form {
-  margin: 0;
-}
-
 .hero h1 {
   margin: 0 0 10px;
   font-size: clamp(26px, 3vw, 40px);
@@ -247,6 +208,9 @@ form {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.hero .card-actions {
   justify-content: space-between;
 }
 
@@ -282,6 +246,45 @@ form {
   border-top: 1px solid var(--border);
   color: var(--muted);
   padding: 18px 0;
+}
+
+form {
+  margin: 0;
+}
+
+.admin-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  max-width: 560px;
+}
+
+.admin-label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.admin-input,
+.admin-textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  padding: 12px 12px;
+  font-size: 15px;
+  outline: none;
+}
+
+.admin-textarea {
+  resize: vertical;
+}
+
+.admin-input:focus,
+.admin-textarea:focus {
+  border-color: rgba(79, 140, 255, 0.55);
 }
 
 @media (min-width: 560px) {

@@ -15,11 +15,11 @@ PRODUCTS_FILE = BASE_DIR / "products.json"
 
 SELLER_PHONE_E164_NO_PLUS = "233501234567"
 
-app = Flask(__name__)
-app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
-
 ADMIN_USERNAME = "admin"
 ADMIN_PASSWORD = "admin"
+
+app = Flask(__name__)
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 
 
 @dataclass(frozen=True)
@@ -54,24 +54,6 @@ def _load_products() -> list[Product]:
     return products
 
 
-def _get_product_by_id(product_id: int) -> Product | None:
-    for product in _load_products():
-        if product.id == product_id:
-            return product
-    return None
-
-
-def _build_whatsapp_url(product_name: str) -> str:
-    message = f"Hello, I want to buy {product_name}"
-    encoded_message = quote(message, safe="")
-    return f"https://wa.me/{SELLER_PHONE_E164_NO_PLUS}?text={encoded_message}"
-
-
-def _build_whatsapp_message_url(message: str) -> str:
-    encoded_message = quote(message, safe="")
-    return f"https://wa.me/{SELLER_PHONE_E164_NO_PLUS}?text={encoded_message}"
-
-
 def _load_products_raw() -> list[dict]:
     raw = json.loads(PRODUCTS_FILE.read_text(encoding="utf-8"))
     if not isinstance(raw, list):
@@ -95,9 +77,24 @@ def _next_product_id(products: list[dict]) -> int:
     return max_id + 1
 
 
+def _get_product_by_id(product_id: int) -> Product | None:
+    for product in _load_products():
+        if product.id == product_id:
+            return product
+    return None
+
+
+def _build_whatsapp_message_url(message: str) -> str:
+    encoded_message = quote(message, safe="")
+    return f"https://wa.me/{SELLER_PHONE_E164_NO_PLUS}?text={encoded_message}"
+
+
+def _build_whatsapp_product_url(product_name: str) -> str:
+    return _build_whatsapp_message_url(f"Hello, I want to buy {product_name}")
+
+
 def _require_admin() -> bool:
     return bool(session.get("is_admin"))
-
 
 
 @app.get("/")
@@ -106,21 +103,22 @@ def home() -> str:
     featured = products[:4]
     return render_template(
         "home.html",
-        page_title="Buy Original Phones & Laptops in Ghana",
-        meta_description="Browse original phones and laptops in Ghana. View prices and contact the seller on WhatsApp.",
+        page_title="Buy Original iPhones & Laptops from Big Ramy",
+        meta_description="Buy original iPhones and laptops from Big Ramy Electronics in Kumasi Bantama. Contact on WhatsApp.",
+        featured_products=featured,
         hero_whatsapp_url=_build_whatsapp_message_url(
             "Hello Big Ramy, I want to buy an iPhone or laptop."
         ),
-        featured_products=featured,
     )
+
 
 @app.get("/products")
 def products() -> str:
     all_products = _load_products()
     return render_template(
         "products.html",
-        page_title="Products - Phones & Laptops in Ghana",
-        meta_description="Browse phones and laptops for sale in Ghana. View details and contact the seller on WhatsApp.",
+        page_title="Products - Big Ramy Electronics",
+        meta_description="Browse phones and laptops for sale. View details and contact Big Ramy Electronics on WhatsApp.",
         products=all_products,
     )
 
@@ -136,7 +134,22 @@ def product_detail(product_id: int) -> str:
         page_title=f"{product.name} Price in Ghana",
         meta_description=f"Buy {product.name} in Ghana. {product.specs}. Contact seller on WhatsApp.",
         product=product,
-        whatsapp_url=_build_whatsapp_url(product.name),
+        whatsapp_url=_build_whatsapp_product_url(product.name),
+    )
+
+
+@app.get("/admin")
+def admin_dashboard():
+    if not _require_admin():
+        return redirect(url_for("admin_login"))
+
+    products_raw = _load_products_raw()
+    products_raw.sort(key=lambda p: int(p.get("id", 0)))
+    return render_template(
+        "admin_dashboard.html",
+        page_title="Dashboard - Big Ramy Electronics",
+        meta_description="Admin dashboard.",
+        products=products_raw,
     )
 
 
@@ -175,20 +188,6 @@ def admin_logout():
     return redirect(url_for("home"))
 
 
-@app.get("/admin")
-def admin_dashboard():
-    if not _require_admin():
-        return redirect(url_for("admin_login"))
-
-    products = _load_products_raw()
-    return render_template(
-        "admin_dashboard.html",
-        page_title="Dashboard",
-        meta_description="Admin dashboard.",
-        products=sorted(products, key=lambda p: int(p.get("id", 0))),
-    )
-
-
 @app.get("/admin/new")
 def admin_new_product():
     if not _require_admin():
@@ -214,17 +213,17 @@ def admin_new_product_post():
     if not _require_admin():
         return redirect(url_for("admin_login"))
 
-    products = _load_products_raw()
+    products_raw = _load_products_raw()
     new_product = {
-        "id": _next_product_id(products),
+        "id": _next_product_id(products_raw),
         "name": (request.form.get("name") or "").strip(),
         "price": (request.form.get("price") or "").strip(),
         "image": (request.form.get("image") or "").strip(),
         "description": (request.form.get("description") or "").strip(),
         "specs": (request.form.get("specs") or "").strip(),
     }
-    products.append(new_product)
-    _save_products_raw(products)
+    products_raw.append(new_product)
+    _save_products_raw(products_raw)
     return redirect(url_for("admin_dashboard"))
 
 
@@ -233,8 +232,8 @@ def admin_edit_product(product_id: int):
     if not _require_admin():
         return redirect(url_for("admin_login"))
 
-    products = _load_products_raw()
-    product = next((p for p in products if int(p.get("id", 0)) == product_id), None)
+    products_raw = _load_products_raw()
+    product = next((p for p in products_raw if int(p.get("id", 0)) == product_id), None)
     if product is None:
         abort(404)
 
@@ -252,9 +251,9 @@ def admin_edit_product_post(product_id: int):
     if not _require_admin():
         return redirect(url_for("admin_login"))
 
-    products = _load_products_raw()
+    products_raw = _load_products_raw()
     updated = False
-    for p in products:
+    for p in products_raw:
         if int(p.get("id", 0)) != product_id:
             continue
         p["name"] = (request.form.get("name") or "").strip()
@@ -268,7 +267,7 @@ def admin_edit_product_post(product_id: int):
     if not updated:
         abort(404)
 
-    _save_products_raw(products)
+    _save_products_raw(products_raw)
     return redirect(url_for("admin_dashboard"))
 
 
@@ -277,9 +276,9 @@ def admin_delete_product(product_id: int):
     if not _require_admin():
         return redirect(url_for("admin_login"))
 
-    products = _load_products_raw()
-    products = [p for p in products if int(p.get("id", 0)) != product_id]
-    _save_products_raw(products)
+    products_raw = _load_products_raw()
+    products_raw = [p for p in products_raw if int(p.get("id", 0)) != product_id]
+    _save_products_raw(products_raw)
     return redirect(url_for("admin_dashboard"))
 
 
