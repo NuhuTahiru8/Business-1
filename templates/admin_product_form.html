@@ -1,5 +1,13 @@
+{# 
+  This template "inherits" the shared layout from base.html (header, footer, CSS link, etc.).
+  Only the blocks we define below will be injected into that base layout.
+#}
 {% extends "base.html" %}
 
+{# 
+  Start the "content" block. base.html has a {% block content %} placeholder.
+  Everything until {% endblock %} will render inside that placeholder.
+#}
 {% block content %}
   <section class="hero">
     {% if mode == "edit" %}
